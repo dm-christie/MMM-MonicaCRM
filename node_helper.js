@@ -180,7 +180,7 @@ module.exports = NodeHelper.create({
       );
 
       req.on("error", (e) => reject(e));
-      req.setTimeout(10000, () => {
+      req.setTimeout(30000, () => {
         req.destroy(new Error("Monica API request timed out"));
       });
 
