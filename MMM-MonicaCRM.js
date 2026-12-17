@@ -13,11 +13,6 @@ Module.register("MMM-MonicaCRM", {
     apiToken: "",                      // Monica Personal Access Token
     updateInterval: 10 * 60 * 1000,    // Refresh every 10 minutes
     animationSpeed: 1000,
-
-    // What to show
-    showUpcomingBirthdays: true,
-    showUpcomingReminders: true,
-
     // Agenda layout
     daysToShow: 7,                     // Rolling window starting today
     hideEmptyDays: false,              // true = only list days that have events
@@ -33,7 +28,6 @@ Module.register("MMM-MonicaCRM", {
     this.error = null;
 
     this.birthdays = [];
-    this.reminders = [];
 
     this.config.daysToShow = Math.max(1, Math.min(14, Number(this.config.daysToShow) || 7));
 
@@ -208,25 +202,16 @@ Module.register("MMM-MonicaCRM", {
   // ─── Helper: Events for a local "YYYY-MM-DD" ──────────────────────────────
   getEventsForDate(dayStr) {
     const events = [];
-
-    if (this.config.showUpcomingBirthdays) {
-      this.birthdays
-        .filter((b) => b.occursOn === dayStr)
-        .forEach((b) => {
-          const showAge = this.config.showBirthdayAge && b.turning != null && b.turning > 0;
-          events.push({
-            type: "birthday",
-            label: b.name,
-            detail: showAge ? this.translate("TURNS").replace("{age}", b.turning) : "",
-          });
+    this.birthdays
+      .filter((b) => b.occursOn === dayStr)
+      .forEach((b) => {
+        const showAge = this.config.showBirthdayAge && b.turning != null && b.turning > 0;
+        events.push({
+          type: "birthday",
+          label: b.name,
+          detail: showAge ? this.translate("TURNS").replace("{age}", b.turning) : "",
         });
-    }
-
-    if (this.config.showUpcomingReminders) {
-      this.reminders
-        .filter((r) => r.occursOn === dayStr)
-        .forEach((r) => events.push({ type: "reminder", label: r.title, detail: "" }));
-    }
+      });
 
     return events;
   },
@@ -276,7 +261,6 @@ Module.register("MMM-MonicaCRM", {
         this.loaded = true;
         this.error = null;
         this.birthdays = payload.birthdays || [];
-        this.reminders = payload.reminders || [];
         this.updateDom(this.config.animationSpeed);
         break;
 
