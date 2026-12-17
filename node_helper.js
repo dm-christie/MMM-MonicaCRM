@@ -81,7 +81,7 @@ module.exports = NodeHelper.create({
 
     for (const contact of contacts) {
       const bd = contact.information.dates.birthdate;
-      if (!bd || !bd.date) continue;
+      if (!bd || !bd.date || !contact.is_dead) continue;
 
       const parts = parseDateParts(bd.date);
       if (!parts) continue;
