@@ -1,7 +1,7 @@
 /* MagicMirror Module: MMM-MonicaCRM
  * Vertical agenda view of upcoming Monica CRM birthdays and reminders.
  *
- * By: [Your Name]
+ * By: Donasiano Christie
  * MIT Licensed
  */
 
