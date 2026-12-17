@@ -80,12 +80,12 @@ module.exports = NodeHelper.create({
     const results = [];
 
     for (const contact of contacts) {
+      if (contact.is_dead) continue;
       const bd = contact.information.dates.birthdate;
       if (!bd || !bd.date) continue;
       
       const parts = parseDateParts(bd.date);
       if (!parts) continue;
-      if (!contact.is_dead) continue;
       
       // Next occurrence of this month/day on or after today (local time)
       let occurrence = new Date(range.today.getFullYear(), parts.month - 1, parts.day);
