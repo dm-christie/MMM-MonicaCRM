@@ -269,6 +269,8 @@ Module.register("MMM-MonicaCRM", {
 
   // ─── Socket Notifications (from node_helper) ─────────────────────────────
   socketNotificationReceived(notification, payload) {
+    console.log("notification: " + notification);
+    console.log("payload: " + JSON.stringify(payload));
     switch (notification) {
       case "MONICA_DATA":
         this.loaded = true;
