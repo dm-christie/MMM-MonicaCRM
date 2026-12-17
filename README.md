@@ -17,7 +17,7 @@ Dec 19     🔔 Send gift
 
 ```bash
 cd ~/MagicMirror/modules
-git clone https://github.com/YOUR_USERNAME/MMM-MonicaCRM.git
+git clone https://github.com/dm-christie/MMM-MonicaCRM.git
 cd MMM-MonicaCRM
 npm install
 ```
