@@ -1,0 +1,8 @@
+{
+  "LOADING": "Loading Monica CRM data…",
+  "NOTHING_UPCOMING": "Nothing coming up.",
+  "TODAY": "Today",
+  "TOMORROW": "Tomorrow",
+  "TURNS": "turns {age}",
+  "MORE": "+{count} more"
+}
