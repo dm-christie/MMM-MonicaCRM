@@ -63,12 +63,11 @@ module.exports = NodeHelper.create({
         today,
       };
 
-      const [birthdays, reminders] = await Promise.all([
-        this.fetchBirthdays(config, range),
-        this.fetchReminders(config, range),
+      const [birthdays] = await Promise.all([
+        this.fetchBirthdays(config, range)
       ]);
 
-      this.sendSocketNotification("MONICA_DATA", { birthdays, reminders });
+      this.sendSocketNotification("MONICA_DATA", { birthdays });
     } catch (err) {
       console.error("[MMM-MonicaCRM] Fetch error:", err.message);
       this.sendSocketNotification("MONICA_ERROR", { message: err.message });
@@ -81,7 +80,7 @@ module.exports = NodeHelper.create({
     const results = [];
 
     for (const contact of contacts) {
-      const bd = contact.birthdate;
+      const bd = contact.information.dates.birthdate;
       if (!bd || !bd.date) continue;
 
       const parts = parseDateParts(bd.date);
@@ -98,7 +97,7 @@ module.exports = NodeHelper.create({
 
       const yearKnown = !bd.is_year_unknown && !bd.is_age_based;
       results.push({
-        name: contact.complete_name,
+        name: `${contact.first_name} ${contact.last_name}`,
         occursOn,
         turning: yearKnown ? occurrence.getFullYear() - parts.year : null,
       });
@@ -106,21 +105,6 @@ module.exports = NodeHelper.create({
 
     results.sort((a, b) => a.occursOn.localeCompare(b.occursOn) || a.name.localeCompare(b.name));
     return results;
-  },
-
-  // ─── Fetch: Reminders inside the visible window ───────────────────────────
-  async fetchReminders(config, range) {
-    const reminders = await this.monicaGetAll(config, "/api/reminders");
-
-    return reminders
-      .map((r) => {
-        const parts = parseDateParts(r.next_expected_date);
-        return parts
-          ? { title: r.title, occursOn: `${parts.year}-${pad(parts.month)}-${pad(parts.day)}` }
-          : null;
-      })
-      .filter((r) => r && r.occursOn >= range.first && r.occursOn <= range.last)
-      .sort((a, b) => a.occursOn.localeCompare(b.occursOn) || a.title.localeCompare(b.title));
   },
 
   // ─── Paginated GET: follows Monica's meta.last_page ───────────────────────
