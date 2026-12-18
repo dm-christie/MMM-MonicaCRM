@@ -1,6 +1,6 @@
 # MMM-MonicaCRM
 
-A [MagicMirror²](https://magicmirror.builders/) module that shows a vertical, agenda-style view of upcoming [Monica CRM](https://www.monicahq.com/) birthdays.
+A [MagicMirror²](https://magicmirror.builders/) module that shows a vertical, agenda-style view of upcoming [Monica CRM](https://www.monicahq.com/) birthdays using the v4.x APIs.
 
 ```
 TODAY      🎂 James            turns 41
